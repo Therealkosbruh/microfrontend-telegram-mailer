@@ -1,0 +1,90 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 240px;
+  gap: $spacing-xs;
+}
+
+.inputWrap {
+  position: relative;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: $spacing-lg $spacing-md $spacing-sm;
+  border: 1.5px solid var(--field-border, var(--main-color));
+  border-radius: $border-radius-lg;
+  background: transparent;
+  font-size: $font-size-base;
+  font-family: $font-family-base;
+  color: var(--text-color, #{$color-text});
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color $transition-base;
+  resize: none;
+}
+
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 30px var(--surface-color, #ffffff) inset !important;
+  -webkit-text-fill-color: var(--text-color, #111827) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.label {
+  position: absolute;
+  left: $spacing-md;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: $font-size-base;
+  color: $color-text-muted;
+  pointer-events: none;
+  transition: all $transition-base;
+  transform-origin: left center;
+  white-space: nowrap;
+  background: transparent;
+  padding: 0;
+  line-height: 1;
+}
+
+.input:focus ~ .label,
+.input:not(:placeholder-shown) ~ .label {
+  top: 0;
+  transform: translateY(-50%) scale(0.78);
+  color: var(--field-border, var(--main-color));
+  background: var(--surface-color, #ffffff);
+  padding: 0 $spacing-xs;
+}
+
+.textarea ~ .label {
+  top: $spacing-md;
+  transform: translateY(0);
+}
+
+.textarea:focus ~ .label,
+.textarea:not(:placeholder-shown) ~ .label {
+  top: 0;
+  transform: translateY(-50%) scale(0.78);
+  color: var(--field-border, var(--main-color));
+  background: var(--surface-color, #ffffff);
+  padding: 0 $spacing-xs;
+}
+
+.errorMsg {
+  font-size: $font-size-sm;
+  color: #dc2626;
+  padding-left: $spacing-sm;
+}
+
+.field[data-state="valid"] {
+  --field-border: #16a34a;
+}
+.field[data-state="invalid"] {
+  --field-border: #dc2626;
+}
+.field[data-state="empty"] {
+  --field-border: #eab308;
+}

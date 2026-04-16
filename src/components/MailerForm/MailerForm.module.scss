@@ -1,0 +1,173 @@
+.wrapper {
+  font-family: $font-family-base;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: $spacing-xl;
+  border: 2px solid var(--main-color);
+  border-radius: $border-radius-lg;
+  box-sizing: border-box;
+  background: transparent;
+}
+
+.title {
+  text-align: center;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: var(--text-color, #{$color-text});
+  margin: 0 0 $spacing-xl;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  gap: $spacing-md;
+  flex-wrap: wrap;
+}
+
+.footer {
+  display: flex;
+  justify-content: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-xl;
+  border: none;
+  border-radius: $border-radius-lg;
+  background: var(--main-color);
+  color: #fff;
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+  font-family: $font-family-base;
+  cursor: pointer;
+  transition: filter $transition-base;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &:hover:not(:disabled) {
+    filter: brightness(0.88);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.75;
+  }
+}
+
+.btnSuccess {
+  background: #16a34a;
+}
+
+.iconArea {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 18px;
+  height: 18px;
+}
+
+.iconStatic {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.15s ease;
+}
+
+.iconHidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.iconVisible {
+  opacity: 1;
+}
+
+.btnFlyWrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  width: 44px;
+}
+
+.windLines {
+  position: absolute;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-end;
+  z-index: 0;
+
+  span {
+    display: block;
+    height: 2px;
+    border-radius: 1px;
+    background: #fff;
+    animation: windPuff 0.7s ease-in-out infinite;
+
+    &:nth-child(1) {
+      width: 14px;
+    }
+    &:nth-child(2) {
+      width: 9px;
+      animation-delay: 0.1s;
+    }
+    &:nth-child(3) {
+      width: 12px;
+      animation-delay: 0.2s;
+    }
+  }
+}
+
+.iconFlying {
+  position: absolute;
+  right: 0;
+  display: flex;
+  align-items: center;
+  z-index: 1;
+  animation: arrowFly 0.7s ease-in-out infinite;
+}
+
+@keyframes arrowFly {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  65% {
+    transform: translateX(22px);
+    opacity: 0;
+  }
+  66% {
+    transform: translateX(-22px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes windPuff {
+  0% {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  40% {
+    opacity: 0.7;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}

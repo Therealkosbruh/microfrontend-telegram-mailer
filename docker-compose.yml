@@ -1,0 +1,10 @@
+services:
+  mailer-remote:
+    build:
+      context: .
+      args:
+        VITE_TELEGRAM_BOT_TOKEN: ${VITE_TELEGRAM_BOT_TOKEN}
+        VITE_TELEGRAM_CHAT_ID: ${VITE_TELEGRAM_CHAT_ID}
+    ports:
+      - "4173:80"
+    restart: unless-stopped

@@ -1,0 +1,132 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 240px;
+  gap: $spacing-xs;
+}
+
+.selectWrap {
+  position: relative;
+}
+
+.control {
+  width: 100%;
+  padding: $spacing-lg $spacing-xl $spacing-sm $spacing-md;
+  border: 1.5px solid var(--field-border, var(--main-color));
+  border-radius: $border-radius-lg;
+  background: transparent;
+  font-size: $font-size-base;
+  font-family: $font-family-base;
+  color: var(--text-color, #{$color-text});
+  box-sizing: border-box;
+  cursor: pointer;
+  position: relative;
+  min-height: 56px;
+  user-select: none;
+  transition: border-color $transition-base;
+}
+
+.controlOpen {
+  border-color: var(--main-color);
+}
+
+.label {
+  position: absolute;
+  left: $spacing-md;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: $font-size-base;
+  color: $color-text-muted;
+  pointer-events: none;
+  transition: all $transition-base;
+  transform-origin: left center;
+  white-space: nowrap;
+  background: transparent;
+  padding: 0;
+  line-height: 1;
+}
+
+.labelFloated {
+  top: 0;
+  transform: translateY(-50%) scale(0.78);
+  color: var(--field-border, var(--main-color));
+  background: var(--surface-color, #ffffff);
+  padding: 0 $spacing-xs;
+}
+
+.value {
+  display: block;
+  margin-top: $spacing-sm;
+  font-size: $font-size-base;
+  color: var(--text-color, #{$color-text});
+  line-height: 1;
+}
+
+.chevron {
+  position: absolute;
+  right: $spacing-md;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid $color-text-muted;
+  pointer-events: none;
+  transition: transform $transition-base;
+}
+
+.chevronOpen {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--surface-color, #ffffff);
+  border: 1.5px solid var(--field-border, var(--main-color));
+  border-radius: $border-radius-lg;
+  list-style: none;
+  margin: 0;
+  padding: $spacing-xs 0;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.option {
+  padding: $spacing-sm $spacing-md;
+  cursor: pointer;
+  color: var(--text-color, #{$color-text});
+  font-size: $font-size-base;
+  font-family: $font-family-base;
+  transition: background $transition-base;
+
+  &:hover {
+    background: var(--main-color);
+    color: #fff;
+  }
+}
+
+.optionSelected {
+  background: var(--main-color);
+  color: #fff;
+}
+
+.errorMsg {
+  font-size: $font-size-sm;
+  color: #dc2626;
+  padding-left: $spacing-sm;
+}
+
+.field[data-state="valid"] {
+  --field-border: #16a34a;
+}
+.field[data-state="invalid"] {
+  --field-border: #dc2626;
+}
+.field[data-state="empty"] {
+  --field-border: #eab308;
+}
